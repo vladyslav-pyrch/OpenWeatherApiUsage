@@ -1,4 +1,5 @@
 package org.example.infrastructure.openweather;
 
-public interface OpenWeatherApi {
-}
+public record Clouds(
+        int all
+) {}

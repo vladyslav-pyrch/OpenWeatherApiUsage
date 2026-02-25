@@ -1,6 +1,7 @@
 package org.example.api;
 
-import org.example.infrastructure.openweather.OpenWeatherApi;
+import org.example.infrastructure.openweather.OpenWeatherClient;
+import org.example.infrastructure.openweather.OpenWeatherProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
@@ -8,16 +9,18 @@ import org.springframework.web.client.support.RestClientAdapter;
 import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 
 @Configuration
-public class HttpClientsConfig {
+public class HttpClientConfig {
     @Bean
-    public OpenWeatherApi openWeatherApi(RestClient.Builder builder) {
+    public OpenWeatherClient openWeatherApi(
+            RestClient.Builder builder,
+            OpenWeatherProperties properties) {
         RestClient client = builder
-                .baseUrl("https://service-a.com")
+                .baseUrl(properties.getBaseUrl())
                 .build();
 
         return HttpServiceProxyFactory
                 .builderFor(RestClientAdapter.create(client))
                 .build()
-                .createClient(OpenWeatherApi.class);
+                .createClient(OpenWeatherClient.class);
     }
 }
