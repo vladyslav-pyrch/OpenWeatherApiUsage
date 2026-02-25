@@ -1,4 +1,4 @@
-package org.example.openweatherapiusage.api.contracts;
+package org.example.api.contracts;
 
 public class Weather {
     public String condition;

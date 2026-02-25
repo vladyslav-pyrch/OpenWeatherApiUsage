@@ -1,7 +1,6 @@
-package org.example.openweatherapiusage.api.controllers;
+package org.example.api.controllers;
 
-import org.example.openweatherapiusage.api.contracts.Weather;
-import org.springframework.stereotype.Controller;
+import org.example.api.contracts.Weather;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
