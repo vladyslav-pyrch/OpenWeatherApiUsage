@@ -1,11 +1,7 @@
 package org.example.api.contracts;
 
-public class Weather {
-    public String condition;
-
-    public float temperature;
-
-    public float windSpeed;
-
-
-}
+public record Weather (
+        String condition,
+        double temperature,
+        double windSpeed
+) { }

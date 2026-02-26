@@ -2,7 +2,7 @@ package org.example.infrastructure.openweather;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties(prefix = "openweatherapi")
+@ConfigurationProperties(prefix = "open-weather")
 public class OpenWeatherProperties {
     private String baseUrl;
     private String apiKey;
@@ -11,7 +11,15 @@ public class OpenWeatherProperties {
         return baseUrl;
     }
 
+    public void setBaseUrl (String baseUrl) {
+        this.baseUrl = baseUrl;
+    }
+
     public String getApiKey() {
         return apiKey;
+    }
+
+    public void setApiKey(String apiKey) {
+        this.apiKey = apiKey;
     }
 }

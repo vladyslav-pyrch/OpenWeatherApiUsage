@@ -1,11 +1,10 @@
 package org.example.application.features.getweatherbycityname;
 
+import org.example.application.dtos.WeatherDto;
 import org.example.application.service.IWeatherService;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Scope("request")
-@Component
+@Service
 public class GetWeatherByCityNameHandler {
     private final IWeatherService weatherService;
 
@@ -13,6 +12,8 @@ public class GetWeatherByCityNameHandler {
         this.weatherService = weatherService;
     }
 
-    public void Handle(GetWeatherByCityNameQuery query) {
+    public WeatherDto Handle(GetWeatherByCityNameQuery query) {
+        // without any validation yet.
+        return weatherService.getWeatherByCityName(query.cityName());
     }
 }
