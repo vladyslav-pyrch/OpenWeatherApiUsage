@@ -3,6 +3,9 @@ package org.example.infrastructure.openweather;
 import org.example.application.dtos.WeatherDto;
 import org.example.application.service.IWeatherService;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+
+import java.util.Optional;
 
 @Service
 public class WeatherService implements IWeatherService {
@@ -16,12 +19,17 @@ public class WeatherService implements IWeatherService {
     }
 
     @Override
-    public WeatherDto getWeatherByCityName(String cityName) {
-        var response = openWeatherClient.getByCityName(cityName, openWeatherProperties.getApiKey());
-        return new WeatherDto(
-                response.weather().getFirst().main(),
-                response.main().temp(),
-                response.wind().speed()
-        );
+    public Optional<WeatherDto> getWeatherByCityName(String cityName) {
+        try {
+            var response = openWeatherClient.getByCityName(cityName, openWeatherProperties.getApiKey());
+            return Optional.of(new WeatherDto(
+                    response.weather().getFirst().main(),
+                    response.main().temp(),
+                    response.wind().speed()
+            ));
+        }
+        catch (HttpClientErrorException exception) {
+            return Optional.empty();
+        }
     }
 }
